@@ -19,9 +19,9 @@ function App() {
 
   const handleChoice = (choice) => {
     if (choice === "buy" && currentPrice > anchorPrice) {
-      setResult(" Anchoring Bias Detected!");
+      setResult("⚠️ Anchoring Bias Detected!");
     } else {
-      setResult(" Good Decision!");
+      setResult("✅ Good Decision!");
       setScore(score + 1);
     }
   };
@@ -29,7 +29,6 @@ function App() {
   return (
     <div style={{ padding: "20px" }}>
       <h1>Behavioural Bias Detector 🎮</h1>
-
       <h2>Round: {round}</h2>
       <h3>Score: {score}</h3>
 
@@ -41,9 +40,7 @@ function App() {
 
       <h3>{result}</h3>
 
-      <button onClick={nextRound} style={{ marginTop: "10px" }}>
-        Next Round
-      </button>
+      <button onClick={nextRound}>Next Round</button>
     </div>
   );
 }
