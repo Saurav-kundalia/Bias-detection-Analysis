@@ -77,7 +77,7 @@ function App() {
           style={{
             marginTop: "15px",
             padding: "10px 20px",
-            backgroundColor: "#3498db",
+            backgroundColor: "#7958ff",
             color: "white",
             border: "none",
             borderRadius: "5px"
