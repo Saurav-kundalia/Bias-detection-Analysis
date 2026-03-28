@@ -27,20 +27,65 @@ function App() {
   };
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Behavioural Bias Detector 🎮</h1>
-      <h2>Round: {round}</h2>
-      <h3>Score: {score}</h3>
+    <div style={{ textAlign: "center", padding: "30px", fontFamily: "Arial" }}>
+      <h1 style={{ color: "#2c3e50" }}>Behavioural Bias Detector 🎮</h1>
 
-      <p>Initial Price: ₹{anchorPrice}</p>
-      <p>Current Price: ₹{currentPrice}</p>
+      <div style={{
+        background: "#f4f4f4",
+        padding: "20px",
+        borderRadius: "10px",
+        display: "inline-block"
+      }}>
+        <h2>Round: {round}</h2>
+        <h3>Score: {score}</h3>
 
-      <button onClick={() => handleChoice("buy")}>Buy</button>
-      <button onClick={() => handleChoice("sell")}>Sell</button>
+        <p><b>Initial Price:</b> ₹{anchorPrice}</p>
+        <p><b>Current Price:</b> ₹{currentPrice}</p>
 
-      <h3>{result}</h3>
+        <button
+          onClick={() => handleChoice("buy")}
+          style={{
+            margin: "10px",
+            padding: "10px 20px",
+            backgroundColor: "green",
+            color: "white",
+            border: "none",
+            borderRadius: "5px"
+          }}
+        >
+          Buy
+        </button>
 
-      <button onClick={nextRound}>Next Round</button>
+        <button
+          onClick={() => handleChoice("sell")}
+          style={{
+            margin: "10px",
+            padding: "10px 20px",
+            backgroundColor: "red",
+            color: "white",
+            border: "none",
+            borderRadius: "5px"
+          }}
+        >
+          Sell
+        </button>
+
+        <h3>{result}</h3>
+
+        <button
+          onClick={nextRound}
+          style={{
+            marginTop: "15px",
+            padding: "10px 20px",
+            backgroundColor: "#3498db",
+            color: "white",
+            border: "none",
+            borderRadius: "5px"
+          }}
+        >
+          Next Round
+        </button>
+      </div>
     </div>
   );
 }
