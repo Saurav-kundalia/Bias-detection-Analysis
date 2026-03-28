@@ -8,9 +8,9 @@ function App() {
 
   const handleChoice = (choice) => {
     if (choice === "buy" && currentPrice > anchorPrice) {
-      setResult("⚠️ Anchoring Bias Detected!");
+      setResult(" Anchoring Bias Detected!");
     } else {
-      setResult("✅ Good Decision!");
+      setResult(" Good Decision!");
     }
   };
 
