@@ -75,6 +75,22 @@ function App() {
     setResult("");
   };
 
+  // ✅ Backend connection
+  const saveResult = async () => {
+    await fetch("http://localhost:5000/save", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        score: score,
+        bias: (4 - score) * 25
+      })
+    });
+
+    alert("Result Saved ✅");
+  };
+
   return (
     <div style={{
       textAlign: "center",
@@ -96,6 +112,7 @@ function App() {
       }}>
         <h2>Score: {score}</h2>
 
+        {/* Step 1 */}
         {step === 1 && (
           <>
             <h3>Anchoring Bias</h3>
@@ -104,6 +121,7 @@ function App() {
           </>
         )}
 
+        {/* Step 2 */}
         {step === 2 && (
           <>
             <h3>Confirmation Bias</h3>
@@ -112,6 +130,7 @@ function App() {
           </>
         )}
 
+        {/* Step 3 */}
         {step === 3 && (
           <>
             <h3>Loss Aversion</h3>
@@ -120,6 +139,7 @@ function App() {
           </>
         )}
 
+        {/* Step 4 */}
         {step === 4 && (
           <>
             <h3>Herd Behaviour</h3>
@@ -128,35 +148,37 @@ function App() {
           </>
         )}
 
+        {/* Final Step */}
         {step === 5 && (
-  <>
-    <h2>Final Result</h2>
+          <>
+            <h2>Final Result</h2>
+            <p>Your Score: {score}/4</p>
+            <p>Bias Level: {(4 - score) * 25}%</p>
 
-    <p>Your Score: {score}/4</p>
+            {(4 - score) >= 3 && (
+              <p style={{ color: "red" }}>
+                ⚠️ You are highly influenced by biases
+              </p>
+            )}
 
-    <p>
-      Bias Level: {(4 - score) * 25}%
-    </p>
+            {(4 - score) === 2 && (
+              <p style={{ color: "orange" }}>
+                ⚠️ Moderate bias detected
+              </p>
+            )}
 
-    {(4 - score) >= 3 && (
-      <p style={{ color: "red" }}>
-        ⚠️ You are highly influenced by biases
-      </p>
-    )}
+            {(4 - score) <= 1 && (
+              <p style={{ color: "green" }}>
+                ✅ You make rational decisions
+              </p>
+            )}
 
-    {(4 - score) === 2 && (
-      <p style={{ color: "orange" }}>
-        ⚠️ Moderate bias detected
-      </p>
-    )}
+            <button style={btnBlue} onClick={saveResult}>
+              Save Result
+            </button>
+          </>
+        )}
 
-    {(4 - score) <= 1 && (
-      <p style={{ color: "green" }}>
-        ✅ You make rational decisions
-      </p>
-    )}
-  </>
-)}
         <h3>{result}</h3>
 
         {step < 5 && (
