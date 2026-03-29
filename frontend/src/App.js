@@ -5,12 +5,37 @@ function App() {
   const [score, setScore] = useState(0);
   const [result, setResult] = useState("");
 
-  // Anchoring
-  const anchorPrice = 100;
-  const currentPrice = 120;
+  // Button styles
+  const btnGreen = {
+    margin: "10px",
+    padding: "10px 20px",
+    backgroundColor: "green",
+    color: "white",
+    border: "none",
+    borderRadius: "5px"
+  };
 
+  const btnRed = {
+    margin: "10px",
+    padding: "10px 20px",
+    backgroundColor: "red",
+    color: "white",
+    border: "none",
+    borderRadius: "5px"
+  };
+
+  const btnBlue = {
+    marginTop: "20px",
+    padding: "10px 20px",
+    backgroundColor: "#3498db",
+    color: "white",
+    border: "none",
+    borderRadius: "5px"
+  };
+
+  // Logic
   const handleAnchoring = (choice) => {
-    if (choice === "buy" && currentPrice > anchorPrice) {
+    if (choice === "buy") {
       setResult("⚠️ Anchoring Bias Detected!");
     } else {
       setScore(score + 1);
@@ -18,7 +43,6 @@ function App() {
     }
   };
 
-  // Confirmation Bias
   const handleConfirmation = (choice) => {
     if (choice === "trust") {
       setResult("⚠️ Confirmation Bias Detected!");
@@ -28,7 +52,6 @@ function App() {
     }
   };
 
-  // Loss Aversion
   const handleLoss = (choice) => {
     if (choice === "avoidLoss") {
       setResult("⚠️ Loss Aversion Detected!");
@@ -38,7 +61,6 @@ function App() {
     }
   };
 
-  // Herd Behaviour
   const handleHerd = (choice) => {
     if (choice === "follow") {
       setResult("⚠️ Herd Behaviour Detected!");
@@ -54,85 +76,75 @@ function App() {
   };
 
   return (
-    <div style={{ textAlign: "center", padding: "30px" }}>
-      <h1>Behavioural Bias Detector 🎮</h1>
-      <h2>Score: {score}</h2>
+    <div style={{
+      textAlign: "center",
+      padding: "30px",
+      fontFamily: "Arial",
+      backgroundColor: "#f0f2f5",
+      minHeight: "100vh"
+    }}>
+      <h1 style={{ color: "#2c3e50" }}>
+        Behavioural Bias Detector 🎮
+      </h1>
 
-      {/* STEP 1: Anchoring */}
-      {step === 1 && (
-        <>
-          <h3>Anchoring Bias</h3>
-          <p>Initial Price: ₹{anchorPrice}</p>
-          <p>Current Price: ₹{currentPrice}</p>
+      <div style={{
+        background: "white",
+        padding: "25px",
+        borderRadius: "12px",
+        display: "inline-block",
+        boxShadow: "0 0 10px rgba(0,0,0,0.1)"
+      }}>
+        <h2>Score: {score}</h2>
 
-          <button onClick={() => handleAnchoring("buy")}>Buy</button>
-          <button onClick={() => handleAnchoring("sell")}>Sell</button>
-        </>
-      )}
+        {step === 1 && (
+          <>
+            <h3>Anchoring Bias</h3>
+            <button style={btnGreen} onClick={() => handleAnchoring("buy")}>Buy</button>
+            <button style={btnRed} onClick={() => handleAnchoring("sell")}>Sell</button>
+          </>
+        )}
 
-      {/* STEP 2: Confirmation */}
-      {step === 2 && (
-        <>
-          <h3>Confirmation Bias</h3>
-          <p>News: "Stock will rise 📈"</p>
+        {step === 2 && (
+          <>
+            <h3>Confirmation Bias</h3>
+            <button style={btnGreen} onClick={() => handleConfirmation("trust")}>Trust</button>
+            <button style={btnRed} onClick={() => handleConfirmation("ignore")}>Ignore</button>
+          </>
+        )}
 
-          <button onClick={() => handleConfirmation("trust")}>
-            Trust News
+        {step === 3 && (
+          <>
+            <h3>Loss Aversion</h3>
+            <button style={btnRed} onClick={() => handleLoss("avoidLoss")}>Avoid Loss</button>
+            <button style={btnGreen} onClick={() => handleLoss("takeRisk")}>Take Risk</button>
+          </>
+        )}
+
+        {step === 4 && (
+          <>
+            <h3>Herd Behaviour</h3>
+            <button style={btnRed} onClick={() => handleHerd("follow")}>Follow Crowd</button>
+            <button style={btnGreen} onClick={() => handleHerd("independent")}>Decide Yourself</button>
+          </>
+        )}
+
+        {step === 5 && (
+          <>
+            <h2>Final Result</h2>
+            <p>Your Score: {score}/4</p>
+            {score <= 2 && <p style={{color:"red"}}>⚠️ High Bias</p>}
+            {score > 2 && <p style={{color:"green"}}>✅ Good Decision</p>}
+          </>
+        )}
+
+        <h3>{result}</h3>
+
+        {step < 5 && (
+          <button style={btnBlue} onClick={nextStep}>
+            Next
           </button>
-          <button onClick={() => handleConfirmation("ignore")}>
-            Ignore News
-          </button>
-        </>
-      )}
-
-      {/* STEP 3: Loss Aversion */}
-      {step === 3 && (
-        <>
-          <h3>Loss Aversion</h3>
-          <p>Choose:</p>
-
-          <button onClick={() => handleLoss("avoidLoss")}>
-            Avoid Loss ₹50
-          </button>
-          <button onClick={() => handleLoss("takeRisk")}>
-            Take Risk for Gain ₹50
-          </button>
-        </>
-      )}
-
-      {/* STEP 4: Herd Behaviour */}
-      {step === 4 && (
-        <>
-          <h3>Herd Behaviour</h3>
-          <p>80% people are buying this stock</p>
-
-          <button onClick={() => handleHerd("follow")}>
-            Follow Crowd
-          </button>
-          <button onClick={() => handleHerd("independent")}>
-            Decide Yourself
-          </button>
-        </>
-      )}
-
-      {/* FINAL RESULT */}
-      {step === 5 && (
-        <>
-          <h2>Final Result</h2>
-          <p>Your Score: {score}/4</p>
-
-          {score <= 2 && <p>⚠️ High Bias Detected</p>}
-          {score > 2 && <p>✅ Good Decision Making</p>}
-        </>
-      )}
-
-      <h3>{result}</h3>
-
-      {step < 5 && (
-        <button onClick={nextStep} style={{ marginTop: "20px" }}>
-          Next
-        </button>
-      )}
+        )}
+      </div>
     </div>
   );
 }
