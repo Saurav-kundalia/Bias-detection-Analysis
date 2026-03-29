@@ -129,14 +129,34 @@ function App() {
         )}
 
         {step === 5 && (
-          <>
-            <h2>Final Result</h2>
-            <p>Your Score: {score}/4</p>
-            {score <= 2 && <p style={{color:"red"}}>⚠️ High Bias</p>}
-            {score > 2 && <p style={{color:"green"}}>✅ Good Decision</p>}
-          </>
-        )}
+  <>
+    <h2>Final Result</h2>
 
+    <p>Your Score: {score}/4</p>
+
+    <p>
+      Bias Level: {(4 - score) * 25}%
+    </p>
+
+    {(4 - score) >= 3 && (
+      <p style={{ color: "red" }}>
+        ⚠️ You are highly influenced by biases
+      </p>
+    )}
+
+    {(4 - score) === 2 && (
+      <p style={{ color: "orange" }}>
+        ⚠️ Moderate bias detected
+      </p>
+    )}
+
+    {(4 - score) <= 1 && (
+      <p style={{ color: "green" }}>
+        ✅ You make rational decisions
+      </p>
+    )}
+  </>
+)}
         <h3>{result}</h3>
 
         {step < 5 && (
