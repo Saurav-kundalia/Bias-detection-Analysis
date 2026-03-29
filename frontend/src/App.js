@@ -4,6 +4,7 @@ function App() {
   const [step, setStep] = useState(1);
   const [score, setScore] = useState(0);
   const [result, setResult] = useState("");
+  const [data, setData] = useState([]);
 
   // Button styles
   const btnGreen = {
@@ -75,7 +76,7 @@ function App() {
     setResult("");
   };
 
-  // ✅ Backend connection
+  // Save result to backend
   const saveResult = async () => {
     await fetch("http://localhost:5000/save", {
       method: "POST",
@@ -89,6 +90,13 @@ function App() {
     });
 
     alert("Result Saved ✅");
+  };
+
+  // Fetch saved results
+  const getResults = async () => {
+    const res = await fetch("http://localhost:5000/results");
+    const result = await res.json();
+    setData(result);
   };
 
   return (
@@ -157,25 +165,36 @@ function App() {
 
             {(4 - score) >= 3 && (
               <p style={{ color: "red" }}>
-                ⚠️ You are highly influenced by biases
+                ⚠️ High Bias Detected
               </p>
             )}
 
             {(4 - score) === 2 && (
               <p style={{ color: "orange" }}>
-                ⚠️ Moderate bias detected
+                ⚠️ Moderate Bias
               </p>
             )}
 
             {(4 - score) <= 1 && (
               <p style={{ color: "green" }}>
-                ✅ You make rational decisions
+                ✅ Rational Decision Making
               </p>
             )}
 
             <button style={btnBlue} onClick={saveResult}>
               Save Result
             </button>
+
+            <button style={btnBlue} onClick={getResults}>
+              Show Saved Results
+            </button>
+
+            {/* Dashboard */}
+            {data.map((item, index) => (
+              <p key={index}>
+                Score: {item.score} | Bias: {item.bias}%
+              </p>
+            ))}
           </>
         )}
 
