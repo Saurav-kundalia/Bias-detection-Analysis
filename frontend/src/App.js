@@ -124,6 +124,10 @@ function App() {
         {step === 1 && (
           <>
             <h3>Anchoring Bias</h3>
+            <p>Initial Price: ₹100</p>
+            <p>Current Price: ₹120</p>
+            <p>Will you buy or sell?</p>
+
             <button style={btnGreen} onClick={() => handleAnchoring("buy")}>Buy</button>
             <button style={btnRed} onClick={() => handleAnchoring("sell")}>Sell</button>
           </>
@@ -133,6 +137,9 @@ function App() {
         {step === 2 && (
           <>
             <h3>Confirmation Bias</h3>
+            <p>News: "Stock will rise 📈"</p>
+            <p>Do you trust or ignore?</p>
+
             <button style={btnGreen} onClick={() => handleConfirmation("trust")}>Trust</button>
             <button style={btnRed} onClick={() => handleConfirmation("ignore")}>Ignore</button>
           </>
@@ -142,6 +149,8 @@ function App() {
         {step === 3 && (
           <>
             <h3>Loss Aversion</h3>
+            <p>Would you avoid a sure loss or take a risky chance?</p>
+
             <button style={btnRed} onClick={() => handleLoss("avoidLoss")}>Avoid Loss</button>
             <button style={btnGreen} onClick={() => handleLoss("takeRisk")}>Take Risk</button>
           </>
@@ -151,6 +160,9 @@ function App() {
         {step === 4 && (
           <>
             <h3>Herd Behaviour</h3>
+            <p>80% of people are buying this stock</p>
+            <p>Will you follow or decide independently?</p>
+
             <button style={btnRed} onClick={() => handleHerd("follow")}>Follow Crowd</button>
             <button style={btnGreen} onClick={() => handleHerd("independent")}>Decide Yourself</button>
           </>
